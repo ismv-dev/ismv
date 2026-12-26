@@ -31,7 +31,7 @@ jobs:
             set -e
 
             # 1. Definir la carpeta del proyecto
-            APP_DIR="/home/$SSH_USER/ismv"
+            APP_DIR="$HOME/ismv"
             REPO_URL="git@github.com:ismv-dev/ismv.git"
 
             # 2. Navegar o clonar el repositorio
