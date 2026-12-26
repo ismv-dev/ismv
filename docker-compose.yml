@@ -5,9 +5,5 @@ services:
       dockerfile: Dockerfile
     container_name: ismv_web
     restart: unless-stopped
-    volumes:
-      - code:./
     ports:
       - "80:80"
-volumes:
-  code:
