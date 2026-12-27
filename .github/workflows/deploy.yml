@@ -38,7 +38,6 @@ jobs:
             if [ -d "$APP_DIR/.git" ]; then
               echo "El repositorio existe. Actualizando código..."
               cd "$APP_DIR"
-              docker compose down
               git fetch --all
               git reset --hard origin/main
             else
@@ -47,7 +46,8 @@ jobs:
               cd "$APP_DIR"
             fi
 
-            # 3. Reconstruir y levantar los contenedores
+            # 3. Reconstruir y levantar los contenedores sin downtime prolongado
             echo "Construyendo y levantando servicios..."
-            docker compose up -d --build
+            docker compose up -d --build --remove-orphans
+            docker image prune -f
           EOF

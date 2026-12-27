@@ -1,0 +1,17 @@
+.git
+.gitignore
+.github
+.vscode
+.idea
+.astro
+.env*
+node_modules
+dist
+npm-debug.log*
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+AGENTS.md
+CLAUDE.md
+.DS_Store
