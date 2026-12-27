@@ -18,11 +18,13 @@ RUN npm run build
 FROM nginxinc/nginx-unprivileged:alpine AS runner
 
 # Copy custom nginx configuration
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chown=101:101 nginx.conf /etc/nginx/conf.d/default.conf
 
 # Replace default html with Astro build output
+USER root
 RUN rm -rf /usr/share/nginx/html/*
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY --from=build --chown=101:101 /app/dist /usr/share/nginx/html
+USER 101
 
 EXPOSE 8080
 
